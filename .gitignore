@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Models (too large for GitHub)
+*.h5
+
+# Uploaded videos
+uploads/
+*.mp4
+
+# Mac
+.DS_Store
+```
+
+> ⚠️ This is important — without it, Git might try to push your `.h5` model file which is likely over GitHub's 100MB limit and will **crash the push**.
+
+### Step 3 — Create your `requirements.txt`
+```
+flask
+opencv-python
+numpy
+tensorflow
+scikit-learn
+matplotlib

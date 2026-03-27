@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepfake Detector</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="{{ url_for('static', filename='js/scripts.js') }}" defer></script>
+  
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Welcome to Deepfake Detector</h1>
+    <h2 class="subtitle">Think everything you watch is real? Let me prove you wrong!</h2>
+    <div class="robot-container">
+      <div class="robot-head-wrapper">
+        <img src="/static/images/robot_head.png" alt="Robot Head" class="robot-head">
+        <div class="speech-box">
+            <p>
+                {% if loading %}
+                    Analyzing your video... Stay tuned!
+                {% else %}
+                    Deepfake or real? Let the robot decide!
+                {% endif %}
+            </p>
+        </div>                      
+      </div>
+    </div>
+
+    <!-- Upload Form -->
+    <form action="/predict" method="POST" enctype="multipart/form-data" class="upload-form">
+        <div class="upload-area">
+            <input type="file" name="video" id="video" class="upload-input" required accept="video/*">
+        </div>
+        <button type="submit" class="upload-button">Detect Deepfake</button>
+    </form>
+    
+
+    <div id="result-container">
+        <!-- Loading Message -->
+        <div id="loading-message" class="loading-message" style="display: none;">
+            Loading... Please wait!
+        </div>
+    
+        <!-- Result Section -->
+        {% if result %}
+        <div id="result-section">
+            <div class="result-message {% if result == 'Fake' %}fake{% elif result == 'Real' %}real{% endif %}">
+                <strong>Prediction:</strong> {{ result }}
+            </div>
+            <div class="confidence-score">
+                Confidence Score: {{ confidence }}%
+            </div>
+        </div>
+        {% endif %}
+              
+        <!-- Refresh Button -->
+        {% if refresh %}
+        <div id="refresh-container" style="margin-top: 2rem;">
+            <button id="refresh-button" class="upload-button">Refresh</button>
+        </div>
+        {% endif %}
+    </div>    
+    
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2024 Pramita. Built with ❤️ for Deepfake Detection. <a href="https://github.com">GitHub</a></p>
+  </footer>
+
+  <!-- Include JavaScript -->
+  <script src="/static/scripts.js"></script>
+</body>
+</html>
