@@ -21,7 +21,7 @@ python app.py
 Then open `http://localhost:5000` in your browser.
 
 ## ⬇️ Download Model
-Download `hybrid_model.h5` from [Google Drive](YOUR_LINK_HERE) and place it in the root folder.
+Download `hybrid_model.h5` from [Google Drive](https://drive.google.com/file/d/1ky4JiPVz6HAksDkvclqmg5YsHoq34sNO/view?usp=sharing) and place it in the root folder.
 
 ## 🛠 Built With
 Flask · TensorFlow · OpenCV · ResNet50
